@@ -8,11 +8,18 @@
 
 # laircronos
 
-LAIR on Cronos WebSite
+Static website for LAIR on Cronos. The [homepage](site/index.html), [roadmap](site/roadmap.html) and [tokenomics](site/tokenomics.html) are hand-authored HTML pages with shared assets.
 
-## Serving the site
+## Verify and preview the site
 
-The production document root is `site/`. The homepage, roadmap and tokenomics pages are hand-authored HTML with static assets. A checkout is sufficient to reproduce the distributed files. Run `sha256sum -c production.sha256` from the repository root, then `python3 -m http.server 8000 --bind 127.0.0.1 --directory site` for a local preview.
+Run these commands from the repository root. The [SHA-256 manifest](production.sha256) covers the published HTML, assets and server configuration.
+
+```sh
+sha256sum -c production.sha256
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Open [the local homepage](http://127.0.0.1:8000/) and check the roadmap and tokenomics links. For deployment, publish `site/` as the document root. The checkout already contains the complete site.
 
 ## Licensing
 
